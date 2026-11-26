@@ -154,9 +154,27 @@ export default function Home() {
   },[user,supabase]);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({data}) => { setUser(data.session?.user ?? null); setAuthReady(true); });
-    const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,session) => { setUser(session?.user ?? null); setAuthReady(true); });
-    return () => subscription.unsubscribe();
+    let active=true;
+    const fallback=window.setTimeout(()=>{if(active)setAuthReady(true);},10000);
+    const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,session) => {
+      if(!active)return;
+      setUser(session?.user ?? null);
+      setAuthReady(true);
+      window.clearTimeout(fallback);
+    });
+    void supabase.auth.getSession().then(({data,error}) => {
+      if(!active)return;
+      if(error)setNotice("تعذر استعادة جلسة الدخول. سجّل الدخول من جديد.");
+      setUser(data.session?.user ?? null);
+      setAuthReady(true);
+      window.clearTimeout(fallback);
+    }).catch(() => {
+      if(!active)return;
+      setNotice("تعذر الاتصال بخدمة تسجيل الدخول. تحقق من الاتصال ثم حاول تسجيل الدخول.");
+      setAuthReady(true);
+      window.clearTimeout(fallback);
+    });
+    return () => {active=false;window.clearTimeout(fallback);subscription.unsubscribe();};
   },[supabase]);
 
   const loadTransactions = useCallback(async (uid:string) => {
