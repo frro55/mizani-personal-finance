@@ -1045,3 +1045,12 @@ span.quickBack{visibility:hidden}
 .accountCard.allAccounts.collapsed{flex-basis:0!important;padding-inline:0!important;margin-inline-end:-10px;opacity:0;transform:scale(.6) rotate(5deg);filter:blur(8px);pointer-events:none}
 @media (min-width:821px){.accountCard.allAccounts.collapsed{margin-inline-end:-12px}}
 @media (prefers-reduced-motion:reduce){.accountCard.allAccounts{transition:none}}
+
+/* Transfers in transaction lists */
+.transferTitle{display:inline-flex;align-items:center;gap:6px}
+.transferTitle svg{color:var(--accent);flex:none}
+.transferRoute{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.moneyTransfer{color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+td.moneyTransfer{direction:ltr;text-align:right}
+.moneyTransfer.in{color:var(--accent)}
+.moneyTransfer.out{color:var(--ink)}
