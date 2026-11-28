@@ -139,6 +139,7 @@ export default function Home() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(()=>{if(active!=="نظرة عامة")return;const f=requestAnimationFrame(()=>centreCard(selectedAccountId,false));return()=>cancelAnimationFrame(f);},[active,accounts.length,centreCard]);
   function onCarouselScroll(){window.clearTimeout(carouselTimer.current);carouselTimer.current=window.setTimeout(()=>{const rail=carouselRef.current;if(!rail)return;const r=rail.getBoundingClientRect();const mid=r.left+r.width/2;let best:HTMLElement|null=null,dist=Infinity;rail.querySelectorAll<HTMLElement>("[data-card]").forEach(el=>{const b=el.getBoundingClientRect();const d=Math.abs(b.left+b.width/2-mid);if(d<dist){dist=d;best=el;}});const id=(best as HTMLElement|null)?.dataset.card;if(id&&id!=="add")setSelectedAccountId(prev=>prev===id?prev:id);},90);}
+  useEffect(()=>{const vv=typeof window!=="undefined"?window.visualViewport:null;if(!anySheet||!vv)return;const root=document.documentElement;const sync=()=>{root.style.setProperty("--vv-top",`${Math.max(0,vv.offsetTop)}px`);root.style.setProperty("--vv-h",`${vv.height}px`);};sync();vv.addEventListener("resize",sync);vv.addEventListener("scroll",sync);return()=>{vv.removeEventListener("resize",sync);vv.removeEventListener("scroll",sync);root.style.removeProperty("--vv-top");root.style.removeProperty("--vv-h");};},[anySheet]);
   useEffect(()=>{if(!modal)return;setQuickStep(1);setQuickTransfer(false);setAmount("");setNotes("");setIsRefund(false);},[modal]);
 
   useEffect(()=>{
