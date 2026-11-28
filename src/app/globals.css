@@ -962,3 +962,36 @@ span.quickBack{visibility:hidden}
 .acctRename input{flex:1;min-width:0;min-height:40px!important}
 .acctRename button{min-height:40px;padding:0 14px;flex-shrink:0}
 .acctHint{margin:10px 4px 0;font-size:12.5px;color:var(--faint)}
+
+/* ===== Installments page v6 ===== */
+.debtSummary{margin-bottom:16px}
+.debtTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;width:100%;margin-top:14px;border-radius:14px;overflow:hidden;background:var(--line)}
+.debtTiles>div{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;background:var(--card2,var(--fill2))}
+.debtTiles small{font-size:12px;color:var(--muted)}
+.debtTiles b{font-size:15px;font-weight:650;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.debtTiles .late b{color:var(--red)}
+.acctActions.single{grid-template-columns:1fr}
+.debtPanel{padding:0;background:none;box-shadow:none;max-width:720px}
+.debtPanel .debtForm{margin-bottom:16px;padding:18px;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--shadow-sm)}
+.debtPayFrom{margin:0 0 4px;background:var(--card);box-shadow:var(--shadow-sm)}
+.debtIcon{background:linear-gradient(150deg,#5e5ce6,#3a38b8)}
+.debtIcon.late{background:linear-gradient(150deg,#ff6961,#d70015)}
+.lateBadge{background:var(--red-soft);color:var(--red)}
+.debtProgress{display:block;width:100%;max-width:180px;height:4px;margin-top:5px;border-radius:999px;background:var(--fill);overflow:hidden}
+.debtProgress i{display:block;height:100%;border-radius:inherit;background:var(--green-fill)}
+.debtRight{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.debtRight small{font-size:12px;color:var(--muted)}
+.instList{display:flex;flex-direction:column;border-radius:14px;background:var(--fill2);overflow:hidden;max-height:340px;overflow-y:auto}
+.instRow{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px}
+.instRow+.instRow{box-shadow:inset 0 1px 0 var(--line)}
+.instNum{display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;border-radius:50%;background:var(--fill);font-size:12px;font-weight:600;color:var(--muted)}
+.instText{flex:1;min-width:0;display:flex;flex-direction:column}
+.instText b{font-size:15px;font-weight:600;direction:ltr;text-align:right}
+.instText small{font-size:12px;color:var(--muted)}
+.instStatus{font-size:12px;font-weight:600}
+.instStatus:not(.moneyOut){display:none}
+.instBtn{flex-shrink:0;min-height:32px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:13.5px;font-weight:600}
+.instBtn.undo{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line2);font-weight:500}
+.instBtn:disabled{opacity:.5}
+.debtTiles b{font-size:clamp(13px,3.6vw,15px);overflow:visible;text-overflow:clip}
+.debtTiles>div{padding:10px 10px}
