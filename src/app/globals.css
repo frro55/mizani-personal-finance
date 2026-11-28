@@ -1017,3 +1017,19 @@ span.quickBack{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.accountCard.allLeave{animation-duration:.01s}}
 .accountCarousel>.accountCard:first-child{scroll-snap-align:start}
 .accountCarousel>.addAccountCard{scroll-snap-align:end}
+/* toggle top-left, hold-to-reveal ring */
+.allToggle{top:-50px;bottom:auto;width:38px;height:38px}
+.allPeek{width:52px;height:52px;top:calc(50% - 40px)}
+.allRing{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.allRing circle{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:145;stroke-dashoffset:145}
+.allPeek.charging .allRing circle{animation:allCharge 2s linear forwards}
+.allPeek.charging{animation:allPulse 1s ease-in-out infinite alternate}
+@keyframes allCharge{to{stroke-dashoffset:0}}
+@keyframes allPulse{to{box-shadow:0 0 0 8px rgba(0,122,255,.18),0 8px 20px rgba(0,0,0,.3)}}
+/* edge hint: something hidden on the right */
+.pullHint{position:absolute;z-index:2;right:calc(var(--gut) - 11px);top:calc(50% - 40px);display:flex;align-items:center;justify-content:center;width:8px;height:56px;pointer-events:none;opacity:calc(1 - var(--pull,0) * 2);animation:hintNudge 2.4s ease-in-out 1s infinite}
+.pullHint i{display:block;width:5px;height:100%;border-radius:999px;background:var(--ink);opacity:.28}
+.pullHint::before{content:"";position:absolute;right:11px;width:8px;height:8px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);opacity:.7}
+@keyframes hintNudge{0%,60%,100%{transform:none}70%{transform:translateX(-5px)}80%{transform:none}90%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.pullHint{animation:none}}
+.pullHint::before{border-color:#fff;opacity:.85;right:14px}
