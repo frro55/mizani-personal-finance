@@ -1033,3 +1033,7 @@ span.quickBack{visibility:hidden}
 @keyframes hintNudge{0%,60%,100%{transform:none}70%{transform:translateX(-5px)}80%{transform:none}90%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.pullHint{animation:none}}
 .pullHint::before{border-color:#fff;opacity:.85;right:14px}
+/* slower, softer entrance */
+.accountCard.allEnter{animation:allEnter 1.25s cubic-bezier(.16,1.15,.3,1) both}
+@keyframes allEnter{0%{opacity:0;transform:translateX(70%) scale(.5) rotate(8deg);filter:blur(10px)}45%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}
+.accountCard.allLeave{animation-duration:.76s}

@@ -150,7 +150,7 @@ export default function Home() {
   function revealAllCard(){setAllLeaving(false);setShowAllCard(true);setSelectedAccountId("all");try{navigator.vibrate?.(12);}catch{}requestAnimationFrame(()=>requestAnimationFrame(()=>centreCard("all",true)));}
   function hideAllCard(){if(selectedAccountId==="all"&&accounts[0]){setSelectedAccountId(accounts[0].id);}else{setAllLeaving(true);}}
   useEffect(()=>{if(showAllCard&&selectedAccountId!=="all")setAllLeaving(true);},[showAllCard,selectedAccountId]);
-  useEffect(()=>{if(!allLeaving)return;const t=window.setTimeout(()=>{setShowAllCard(false);setAllLeaving(false);},480);return()=>window.clearTimeout(t);},[allLeaving]);
+  useEffect(()=>{if(!allLeaving)return;const t=window.setTimeout(()=>{setShowAllCard(false);setAllLeaving(false);},760);return()=>window.clearTimeout(t);},[allLeaving]);
   function onRailTouchStart(e:React.TouchEvent){const rail=carouselRef.current;if(!rail||showAllCard)return;const t=e.touches[0];pullStart.current={x:t.clientX,y:t.clientY,armed:Math.abs(rail.scrollLeft)<6};}
   function stopCharge(){window.clearTimeout(chargeTimer.current);chargeTimer.current=undefined;setAllCharging(false);}
   function onRailTouchMove(e:React.TouchEvent){const st=pullStart.current;if(!st||!st.armed)return;const t=e.touches[0];const dx=st.x-t.clientX;const dy=Math.abs(t.clientY-st.y);if(dy>Math.abs(dx)+6){setAllPull(0);stopCharge();return;}const p=Math.max(0,Math.min(1,dx/70));setAllPull(p);if(p>=1&&chargeTimer.current===undefined){setAllCharging(true);try{navigator.vibrate?.(8);}catch{}chargeTimer.current=window.setTimeout(()=>{chargeTimer.current=undefined;pullStart.current=null;setAllCharging(false);setAllPull(0);revealAllCard();},2000);}else if(p<0.85&&chargeTimer.current!==undefined){stopCharge();}}
