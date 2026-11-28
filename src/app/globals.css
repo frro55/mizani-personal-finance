@@ -920,3 +920,45 @@ span.quickBack{visibility:hidden}
 .iosSwitch:checked{background:var(--green-fill)!important}
 .iosSwitch:checked::after{transform:translateX(-20px)}
 .iosSwitch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== Accounts page v6: summary + inset grouped list ===== */
+.acctPage{display:flex;flex-direction:column;gap:0;max-width:720px}
+.acctSummary{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:20px 20px 16px;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--shadow-sm)}
+.acctSummaryLabel{font-size:14px;font-weight:600;color:var(--muted)}
+.acctSummary strong{font-size:clamp(30px,9vw,38px);font-weight:750;letter-spacing:-.02em;line-height:1.2;direction:ltr;color:var(--ink)}
+.acctSummary strong.moneyOut{color:var(--red)}
+.acctSummary>small{font-size:13px;color:var(--muted)}
+.acctActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:16px}
+.acctAction{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:15px;font-weight:600;transition:transform .15s,opacity .15s}
+.acctAction span{display:grid;place-items:center}
+.acctAction:active{transform:scale(.97)}
+.acctAction:disabled{opacity:.4}
+.acctListTitle{margin:22px 4px 8px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.acctList{display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--shadow-sm);overflow:hidden}
+.acctItem+.acctItem{box-shadow:inset 0 1px 0 var(--line)}
+.acctRow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;border:0;background:transparent;color:var(--ink);text-align:right;transition:background .15s}
+.acctRow:active{background:var(--fill2)}
+.acctIcon{display:grid;place-items:center;width:38px;height:38px;flex-shrink:0;border-radius:11px;color:#fff;box-shadow:none!important}
+.acctText{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.acctText b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctText small{font-size:12.5px;color:var(--muted)}
+.acctBadge{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.acctBalance{flex-shrink:0;font-size:16px;font-weight:650;direction:ltr;color:var(--ink)}
+.acctBalance.moneyOut{color:var(--red)}
+.acctChevron{flex-shrink:0;color:var(--faint);transition:transform .2s}
+.acctItem.open .acctChevron{transform:rotate(-90deg)}
+.acctDetail{display:flex;flex-direction:column;gap:12px;padding:2px 16px 16px;animation:quickIn .22s ease}
+.acctFlow{display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:12px;overflow:hidden;background:var(--line)}
+.acctFlow>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--fill2)}
+:root .acctFlow>div{background:var(--card2,var(--fill2))}
+.acctFlow small{font-size:12px;color:var(--muted)}
+.acctFlow b{font-size:15px;direction:ltr;text-align:right}
+.acctButtons{display:flex;flex-wrap:wrap;gap:8px}
+.acctBtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--fill2);color:var(--ink);font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.acctBtn.chosen{background:var(--accent-soft);color:var(--accent);box-shadow:none;opacity:1}
+.acctBtn.danger{color:var(--red)}
+.acctBtn:disabled:not(.chosen){opacity:.4}
+.acctRename{display:flex;gap:8px;align-items:center}
+.acctRename input{flex:1;min-width:0;min-height:40px!important}
+.acctRename button{min-height:40px;padding:0 14px;flex-shrink:0}
+.acctHint{margin:10px 4px 0;font-size:12.5px;color:var(--faint)}
